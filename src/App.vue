@@ -12,11 +12,11 @@
     class="fixed bottom-2 right-6 z-50 w-20 h-20"/>
 
     <main class="select-none relative z-20 flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <p class="mb-2 text-xs uppercase tracking-[0.5em] text-blue-100">Welcome to</p>
+      <p class="mb-2 text-xs uppercase tracking-[0.5em] text-white">Welcome to</p>
       <h1 class="font-serif text-4xl font-bold leading-tight text-white drop-shadow-lg sm:text-5xl">
         Mandaue City Comprehensive<br />National High School
       </h1>
-      <p class="mb-6 mt-3 text-base text-white/90">Online student enrollment system</p>
+      <p class="mb-6 mt-3 text-base text-white/90 tracking-[0.2em]">Online student enrollment system</p>
       <div class="flex gap-3">
         <button class="rounded-lg bg-white px-7 py-2.5 font-semibold text-blue-950 hover:bg-gray-200 cursor-pointer">Register</button>
         <button
@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import bgImage from './assets/school.jpeg'
+import { ref } from 'vue'
+import { Button } from '@/components/ui/button'
 </script>
 
-<style scoped></style>
