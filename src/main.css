@@ -95,3 +95,13 @@
     @apply bg-background text-foreground;
   }
 }
+
+@theme {
+  --font-oi: "Oi", sans-serif;
+  --font-racing: "Racing Sans One", sans-serif;
+  --font-gasoek: "Gasoek One", sans-serif;
+  --font-kumar: "Kumar One", sans-serif;
+  --font-passion: "Passion One", sans-serif;
+  --font-berkshire: "Berkshire Swash", sans-serif;
+  --font-bevan: "Bevan", sans-serif;
+}
