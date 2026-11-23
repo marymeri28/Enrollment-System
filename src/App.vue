@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Router } from '@lucide/vue';
 import { RouterLink, RouterView } from 'vue-router';
+
 </script>
 
 <template>
@@ -35,6 +36,7 @@ import { RouterLink, RouterView } from 'vue-router';
         </RouterLink>
       </div>
     </main> -->
+    
   <RouterView />
   <!-- </div> -->
 </template>

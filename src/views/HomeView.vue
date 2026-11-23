@@ -7,17 +7,17 @@
     <img src="../assets/depedlogo-Photoroom.png" alt="depedlogo" class="absolute bottom-2 right-24 z-50 h-20 w-36" />
     <img src="../assets/Mandaue_City_Seal.png" alt="mandauelogo" class="absolute bottom-2 right-6 z-50 h-20 w-20" />
 
-    <header class="relative z-20 flex shrink-0 items-center justify-center gap-2 pt-5 mb-8">
-      <img src="../assets/division.png" alt="deped seal" class="h-20 w-20 object-contain" />
-      <img src="../assets/mccnhslogo-Photoroom.png" alt="mccnhslogo" class="h-40 w-40 object-contain" />
-      <img src="../assets/kagawaran.png" alt="school seal" class="h-18 w-18 object-contain" />
+    <header class="relative flex shrink-0 items-center justify-center gap-2 mt-1 mr-5">
+      <img src="../assets/division.png" alt="deped seal" class="h-35 w-35 object-contain" />
+      <img src="../assets/mccnhslogo-Photoroom.png" alt="mccnhslogo" class="h-55 w-55 object-contain" />
+      <img src="../assets/kagawaran.png" alt="school seal" class="h-31 w-31 object-contain" />
     </header>
 
-    <main class="relative z-20 flex flex-1 flex-col items-center text-center">
-      <p class="mb-2 text-xs uppercase tracking-[0.5em] text-white">
+    <main class="relative z-20 flex flex-1 flex-col items-center text-center justify-center mb-20">
+      <p class="mb-2 text-md uppercase tracking-[0.5em] text-white">
         Welcome to
       </p>
-      <h1 class="font-serif text-4xl font-bold leading-tight text-white drop-shadow-lg sm:text-5xl">
+      <h1 class="font-serif text-4xl font-bold leading-tight text-white drop-shadow-lg sm:text-7xl">
         Mandaue City Comprehensive<br />National High School
       </h1>
       <p class="mb-6 mt-3 text-base tracking-[0.2em] text-white/90">
@@ -26,10 +26,17 @@
       <div class="flex gap-3">
         <RouterLink to="/register"
           class="cursor-pointer rounded-lg bg-white border border-blue-950 px-7 py-2.5 font-semibold text-blue-950 hover:bg-gray-200">
+        
           Register Now
+       
         </RouterLink>
+
       </div>
     </main>
   </div>
 </template>
-<script lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+
+
+</script>
