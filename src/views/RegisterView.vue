@@ -15,7 +15,7 @@
 
       <main class="relative flex-grid flex-1 items-start">
         <div class="flex flex-1 items-center justify-center">
-          <Card class="w-full max-w-xl h-160 brounded-lg shadow-lg bg-blue-200/50 m-10">
+          <Card class="w-full max-w-xl h-160 rounded-lg shadow-lg bg-blue-200/50 m-10">
             <CardHeader>
 
               <CardContent>
@@ -36,7 +36,7 @@
                       <p class="text-[15px] mb-3 font-serif">For New Enrollees, click the Register button below</p>
                       <div class="flex gap-3">
                         <button @click="goDialog"
-                          class="cursor-pointer rounded-lg bg-white/80 px-7 py-2.5 font-semibold text-blue-950 hover:bg-gray-200 w-full text-center font-serif">
+                          class="cursor-pointer rounded-lg bg-white/80 px-7 py-2.5 font-semibold text-blue-950 hover:bg-gray-300 w-full text-center font-serif">
                           Register
                         </button>
 
@@ -57,8 +57,7 @@
                                     <div class="col-span-2">
                                       <Select v-model="gradeLevel" @update:model-value="errorSelect.gradeLevel = ''">
                                         <SelectTrigger class="w-full">
-                                          <SelectValue placeholder="Select a grade level"
-                                            class="text-muted-foreground" />
+                                          <SelectValue placeholder="Select a grade level" />
                                         </SelectTrigger>
                                         <SelectContent class="font-serif text-[15px]">
                                           <SelectItem value="11">11</SelectItem>
@@ -86,7 +85,7 @@
                                         </SelectContent>
                                       </Select>
                                       <p v-if="errorSelect.track" class="mt-1 text-xs text-red-900">{{ errorSelect.track
-                                      }}</p>
+                                        }}</p>
                                     </div>
                                   </div>
 
@@ -100,7 +99,10 @@
                                         </SelectTrigger>
                                         <SelectContent class="font-serif text-[15px]">
                                           <SelectItem value="transferee">Transferee</SelectItem>
+                                          <SelectItem value="continuing">Continuing</SelectItem>
                                           <SelectItem value="balik-aral">Balik-Aral</SelectItem>
+                                          <SelectItem value="alternative learning system (als)">Alternative Learning
+                                            System (ALS)</SelectItem>
                                         </SelectContent>
                                       </Select>
                                       <p v-if="errorSelect.status" class="mt-1 text-xs text-red-900">{{
@@ -145,12 +147,12 @@
                         <label for="email" class="font-serif text-[15px]">Email Address</label>
                         <Input id="email" v-model="email" placeholder="Enter your email"
                           class="p-2 border border-gray-200 rounded-lg text-black" />
-                        <p v-if="emailError" class="text-red-500 text-[13px]">{{ emailError }}</p>
+                        <p v-if="emailError" class="text-red-900 text-[13px]">{{ emailError }}</p>
 
                         <label for="password" class="text-[15px] font-serif">Password</label>
                         <Input id="password" v-model="password" type="password" placeholder="Enter your password"
                           class="p-2 border border-gray-200 rounded-lg" />
-                        <p v-if="passwordError" class="text-red-500 text-[13px]">{{ passwordError }}</p>
+                        <p v-if="passwordError" class="text-red-900 text-[13px]">{{ passwordError }}</p>
                       </div>
 
 
@@ -161,7 +163,7 @@
 
                       <div class="flex gap-3  h-10">
                         <button @click="login"
-                          class="cursor-pointer rounded-lg bg-white/80 px-5 py-2 font-semibold text-blue-950 hover:bg-gray-200 font-serif">
+                          class="cursor-pointer rounded-lg bg-white/80 px-5 py-2 font-semibold text-blue-950 hover:bg-gray-300 font-serif">
                           Login
                         </button>
 
@@ -239,14 +241,14 @@ function goDialog() {
 }
 
 function validate(): boolean {
-  errorSelect.gradeLevel ? '' : 'Select a Grade Level'
-  errorSelect.schoolYear ? '' : 'Input a School Year'
-  errorSelect.track ? '' : 'Select a track'
-  errorSelect.status ? '' : 'Select a status'
+  errorSelect.gradeLevel = gradeLevel.value ? '' : 'Select a Grade Level'
+  errorSelect.track = track.value ? '' : 'Select a track'
+  errorSelect.status = status.value ? '' : 'Select a status'
+  errorSelect.schoolYear = schoolYear.value ? '' : 'Input a School Year'
 
   return !errorSelect.gradeLevel && !errorSelect.track && !errorSelect.status && !errorSelect.schoolYear
-
 }
+
 
 function proceed() {
   if (!validate()) return
