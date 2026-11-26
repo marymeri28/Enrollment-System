@@ -1,28 +1,29 @@
 <template>
-  <div
-    class="overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-amber-400 [&::-webkit-scrollbar-track]:bg-blue-950">
+  <div class="h-screen overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
 
-    <div class=" flex h-screen w-full flex-col select-none">
+
+    <div class="flex min-h-screen w-full flex-col select-none">
       <img src="../assets/school.jpeg" alt="Background"
         class="fixed inset-0 h-full w-full object-cover blur-sm scale-110" />
       <div class="fixed inset-0 bg-black/55"></div>
 
       <header class="relative z-20 flex shrink-0 items-center justify-center gap-2 pt-5 mb-8">
-        <img src="../assets/division.png" alt="deped seal" class="h-20 w-20 object-contain" />
-        <img src="../assets/mccnhslogo-Photoroom.png" alt="mccnhslogo" class="h-40 w-40 object-contain" />
-        <img src="../assets/kagawaran.png" alt="school seal" class="h-18 w-18 object-contain" />
+        <img src="../assets/division.png" alt="deped seal" class="h-14 w-14 sm:h-20 sm:w-20 object-contain" />
+        <img src="../assets/mccnhslogo-Photoroom.png" alt="mccnhslogo"
+          class="h-28 w-28 sm:h-40 sm:w-40 object-contain" />
+        <img src="../assets/kagawaran.png" alt="school seal" class="h-12 w-12 sm:h-18 sm:w-18 object-contain" />
       </header>
 
       <main class="relative flex-grid flex-1 items-start">
         <div class="flex flex-1 items-center justify-center">
-          <Card class="w-full max-w-xl h-160 rounded-lg shadow-lg bg-blue-200/50 m-10">
+          <Card class="w-full max-w-xl min-h-160 rounded-lg shadow-lg bg-blue-200/50 m-4 sm:m-10">
             <CardHeader>
 
               <CardContent>
-                <div class="grid grid-cols-3 items-center">
+                <div class="grid grid-cols-1 sm:grid-cols-3 items-center">
 
 
-                  <div class="flex items-center flex-col text-center mr-10">
+                  <div class="flex items-center flex-col text-center sm:mr-10 mb-4 sm:mb-0">
                     <CardTitle class="text-4xl font-['Bevan'] tracking-wide">ComEs</CardTitle>
                     <p class="font-serif text-[15px] text-black">
                       No Long wait, No Sunburn Fate—<br />
@@ -31,8 +32,8 @@
                   </div>
 
 
-                  <div class="col-span-2 flex flex-col gap-4 ml-auto justify-center">
-                    <div class=" w-4/4 rounded-lg border border-gray-200 p-4 h-47">
+                  <div class="sm:col-span-2 flex flex-col gap-4 sm:ml-auto justify-center">
+                    <div class="w-4/4 rounded-lg border border-gray-200 p-4 min-h-47">
                       <p class="text-[15px] mb-3 font-serif">For New Enrollees, click the Register button below</p>
                       <div class="flex gap-3">
                         <button @click="goDialog"
@@ -52,9 +53,9 @@
                                 </div>
 
                                 <form class="flex flex-col gap-3" @submit.prevent="proceed">
-                                  <div class="grid grid-cols-3 items-start">
+                                  <div class="grid grid-cols-1 sm:grid-cols-3 items-start">
                                     <Label class="font-serif text-[15px] pt-2">Grade Level</Label>
-                                    <div class="col-span-2">
+                                    <div class="sm:col-span-2">
                                       <Select v-model="gradeLevel" @update:model-value="errorSelect.gradeLevel = ''">
                                         <SelectTrigger class="w-full">
                                           <SelectValue placeholder="Select a grade level" />
@@ -70,12 +71,12 @@
                                   </div>
 
 
-                                  <div class="grid grid-cols-3 items-start">
-                                    <Label class="font-serif text-[15px] pt-2">Track</Label>
-                                    <div class="col-span-2">
+                                  <div class="grid grid-cols-1 sm:grid-cols-3 items-start">
+                                    <Label class="font-serif text-[15px] pt-2">Strand</Label>
+                                    <div class="sm:col-span-2">
                                       <Select v-model="track" @update:model-value="errorSelect.track = ''">
                                         <SelectTrigger class="w-full">
-                                          <SelectValue placeholder="Select a track" />
+                                          <SelectValue placeholder="Select a strand" />
                                         </SelectTrigger>
                                         <SelectContent class="font-serif text-[15px]">
                                           <SelectItem value="stem">STEM</SelectItem>
@@ -85,14 +86,14 @@
                                         </SelectContent>
                                       </Select>
                                       <p v-if="errorSelect.track" class="mt-1 text-xs text-red-900">{{ errorSelect.track
-                                        }}</p>
+                                      }}</p>
                                     </div>
                                   </div>
 
 
-                                  <div class="grid grid-cols-3 items-start">
+                                  <div class="grid grid-cols-1 sm:grid-cols-3 items-start">
                                     <Label class="font-serif text-[15px] pt-2">Status</Label>
-                                    <div class="col-span-2">
+                                    <div class="sm:col-span-2">
                                       <Select v-model="status" @update:model-value="errorSelect.status = ''">
                                         <SelectTrigger class="w-full">
                                           <SelectValue placeholder="Select a status" />
@@ -110,9 +111,9 @@
                                     </div>
                                   </div>
 
-                                  <div class="grid grid-cols-3 items-start">
+                                  <div class="grid grid-cols-1 sm:grid-cols-3 items-start">
                                     <Label for="schoolYear" class="font-serif text-[15px] pt-2">School Year</Label>
-                                    <div class="col-span-2">
+                                    <div class="sm:col-span-2">
                                       <Input id="schoolYear" v-model="schoolYear" placeholder="e.g. 2026-2027"
                                         class="w-full font-serif text-[15px]"
                                         @update:model-value="errorSelect.schoolYear = ''" />
@@ -138,12 +139,12 @@
                         periods</p>
                     </div>
 
-                    <div class="w-4/4 rounded-lg border border-gray-200 p-4 h-98 items-center justify-center">
+                    <div class="w-4/4 rounded-lg border border-gray-200 p-4 min-h-98 items-center justify-center">
                       <p class="text-[15px] font-serif mb-10">For students/applicants with existing account, login here
                       </p>
 
 
-                      <div class=" flex flex-col gap-2">
+                      <div class="flex flex-col gap-2">
                         <label for="email" class="font-serif text-[15px]">Email Address</label>
                         <Input id="email" v-model="email" placeholder="Enter your email"
                           class="p-2 border border-gray-200 rounded-lg text-black" />
@@ -161,7 +162,7 @@
                           Password?</RouterLink>
                       </div>
 
-                      <div class="flex gap-3  h-10">
+                      <div class="flex gap-3 h-10">
                         <button @click="login"
                           class="cursor-pointer rounded-lg bg-white/80 px-5 py-2 font-semibold text-blue-950 hover:bg-gray-300 font-serif">
                           Login
@@ -188,7 +189,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { Card } from '@/components/ui/card'
 import CardHeader from '@/components/ui/card/CardHeader.vue'
@@ -198,7 +199,6 @@ import { Input } from '@/components/ui/input'
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
   DialogDescription
 } from '@/components/ui/dialog'
@@ -210,7 +210,6 @@ import {
   SelectValue
 } from '@/components/ui/select'
 import Label from '@/components/ui/label/Label.vue'
-import { reactive } from 'vue'
 
 const router = useRouter()
 const email = ref('')
@@ -218,10 +217,10 @@ const password = ref('')
 const emailError = ref('')
 const passwordError = ref('')
 const showDialog = ref(false)
-const gradeLevel = ref<number>()
 const track = ref('')
 const status = ref('')
-const schoolYear = ref<number>()
+const gradeLevel = ref<string>()
+const schoolYear = ref<string>()
 const errorSelect = reactive({ gradeLevel: '', schoolYear: '', status: '', track: '' })
 
 function login() {
@@ -231,13 +230,10 @@ function login() {
   if (emailError.value || passwordError.value) return
 
   router.push('/admission')
-
 }
-
 
 function goDialog() {
   showDialog.value = true
-
 }
 
 function validate(): boolean {
@@ -249,9 +245,16 @@ function validate(): boolean {
   return !errorSelect.gradeLevel && !errorSelect.track && !errorSelect.status && !errorSelect.schoolYear
 }
 
-
 function proceed() {
   if (!validate()) return
-  router.push('/admission')
+  router.push({
+    path: '/admission',
+    query: {
+      grade: gradeLevel.value,
+      track: track.value,
+      status: status.value,
+      schoolYear: schoolYear.value,
+    },
+  })
 }
 </script>

@@ -2,13 +2,16 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import Admission from '../views/Admission.vue'
+import ProfileVerification from '@/views/ProfileVerification.vue'
+import ProfileInput from '@/views/ProfileInput.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'home', component: HomeView },
     { path: '/register', name: 'register', component: RegisterView },
     { path: '/admission', name: 'admission', component: Admission },
-
+    { path: '/profileverification', name: ' profileverification', component:ProfileVerification},
+    {path: '/profileinput', name: 'profileinput', component: ProfileInput}
 
   ],
 })

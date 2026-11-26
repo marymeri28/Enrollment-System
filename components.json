@@ -5,7 +5,7 @@
   "typescript": true,
   "tailwind": {
     "config": "",
-    "css": "src/style.css",
+    "css": "src/main.css",
     "baseColor": "taupe",
     "cssVariables": true,
     "prefix": ""
@@ -21,4 +21,6 @@
     "composables": "@/composables"
   },
   "registries": {}
+
+
 }
