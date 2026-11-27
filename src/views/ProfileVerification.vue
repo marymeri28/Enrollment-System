@@ -210,7 +210,7 @@ const steps = [
   },
   {
     step: 2,
-    title: 'Profile Input',
+    title: 'Profile Entry',
     description: 'Basic Student Information',
     icon: UserRoundPlus,
   },
@@ -327,7 +327,7 @@ function proceed() {
 
 function confirm() {
   dialogShow.value = false
-  router.push('/profileinput')
+  router.push('/profileentry')
 }
 
 </script>
