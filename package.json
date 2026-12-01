@@ -24,11 +24,13 @@
     "@tailwindcss/vite": "^4.3.5",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "cn": "^0.5.2",
     "lucide": "^1.79.0",
     "reka-ui": "^2.11.0",
     "router": "^2.3.0",
     "shadcn": "^4.23.0",
+    "tailwind-merge": "^3.7.2",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.45",
     "vue-router": "^5.5.0"

@@ -56,12 +56,12 @@
               <form novalidate class="flex w-full flex-col gap-y-4" @submit.prevent="proceed">
 
                 <div class="grid grid-cols-1 items-center gap-1 sm:grid-cols-[7rem_1fr] sm:gap-3">
-                  <Label for="familyName" class="font-serif text-base sm:text-right">Family Name:</Label>
-                  <Input id="familyName" :model-value="form.familyName" maxlength="50" autocomplete="family-name"
-                    @input="onInput($event, 'familyName', cleanName, capitalizeWords)"
-                    class="h-9 rounded-lg border-0 bg-gray-200 p-2" placeholder="Enter family name" />
-                  <p v-if="errorInput.familyName" class="text-xs text-red-900 sm:col-start-2">
-                    {{ errorInput.familyName }}
+                  <Label for="lastName" class="font-serif text-base sm:text-right">Last Name:</Label>
+                  <Input id="lastName" :model-value="form.lastName" maxlength="50" autocomplete="family-name"
+                    @input="onInput($event, 'lastName', cleanName, capitalizeWords)"
+                    class="h-9 rounded-lg border-0 bg-gray-200 p-2" placeholder="Enter last name" />
+                  <p v-if="errorInput.lastName" class="text-xs text-red-900 sm:col-start-2">
+                    {{ errorInput.lastName }}
                   </p>
                 </div>
 
@@ -197,6 +197,18 @@ import {
   DialogDescription,
 
 } from '@/components/ui/dialog'
+import {
+  capitalizeWords,
+  cleanName,
+  cleanSuffix,
+  cleanEmail,
+  cleanContact,
+  cleanInputEvent,
+} from '@/utils/inputCleaners'
+
+import { isValidEmail, isValidContact } from '@/utils/validators'
+
+const name = capitalizeWords(cleanName('juan  dela cruz'))
 
 const router = useRouter()
 const { progress, formatDate } = useEnrollmentProgress()
@@ -222,10 +234,10 @@ const steps = [
   },
 ]
 
-type TextField = 'familyName' | 'firstName' | 'middleName' | 'suffix' | 'email' | 'contact'
+type TextField = 'lastName' | 'firstName' | 'middleName' | 'suffix' | 'email' | 'contact'
 
 const form = reactive({
-  familyName: '',
+  lastName: '',
   firstName: '',
   middleName: '',
   suffix: '',
@@ -236,7 +248,7 @@ const form = reactive({
 })
 
 const errorInput = reactive({
-  familyName: '',
+  lastName: '',
   firstName: '',
   middleName: '',
   suffix: '',
@@ -245,29 +257,7 @@ const errorInput = reactive({
 })
 
 
-const capitalizeWords = (v: string) =>
-  v.replace(/(^|[\s'-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase())
 
-const cleanName = (v: string) =>
-  v.replace(/[^\p{L}\s'.-]/gu, '')
-    .replace(/^\s+/, '')
-    .replace(/\s{2,}/g, ' ')
-
-const cleanSuffix = (v: string) => {
-  const t = v.replace(/[^a-zA-Z.\s]/g, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ')
-  return /^[ivxlc]+\.?$/i.test(t.trim()) ? t.toUpperCase() : t
-}
-
-const cleanEmail = (v: string) => {
-  const s = v.replace(/[^a-zA-Z0-9@._+-]/g, '').toLowerCase()
-  const at = s.indexOf('@')
-  return at === -1 ? s : s.slice(0, at + 1) + s.slice(at + 1).replace(/@/g, '')
-}
-
-const cleanContact = (v: string) => {
-  const d = v.replace(/\D/g, '').slice(0, 11)
-  return [d.slice(0, 4), d.slice(4, 7), d.slice(7, 11)].filter(Boolean).join('-')
-}
 
 function onInput(
   e: Event,
@@ -275,25 +265,9 @@ function onInput(
   clean: (v: string) => string,
   format?: (v: string) => string
 ) {
-  const el = e.target as HTMLInputElement
-  const raw = el.value
-  let cleaned = clean(raw)
-  if (format) cleaned = format(cleaned)
-
-  if (raw !== cleaned) {
-    const caret = el.selectionStart
-    el.value = cleaned
-    try {
-      if (caret !== null) {
-        const pos = Math.max(0, caret - (raw.length - cleaned.length))
-        el.setSelectionRange(pos, pos)
-      }
-    } catch { }
-  }
-  form[field] = cleaned
+  form[field] = cleanInputEvent(e, clean, format)
   errorInput[field] = ''
 }
-
 
 
 watch(() => form.noMiddle, (checked) => {
@@ -307,14 +281,14 @@ watch(() => form.noSuffix, (checked) => {
 
 
 function validate(): boolean {
-  errorInput.familyName = form.familyName.trim() ? '' : 'Enter family name'
+  errorInput.lastName = form.lastName.trim() ? '' : 'Enter family name'
   errorInput.firstName = form.firstName.trim() ? '' : 'Enter first name'
   errorInput.middleName = form.noMiddle || form.middleName.trim() ? '' : 'Enter middle name or tick the box'
   errorInput.suffix = form.noSuffix || form.suffix.trim() ? '' : 'Enter suffix or tick the box'
-  errorInput.email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email) ? '' : 'Enter a valid e-mail'
-  errorInput.contact = /^09\d{2}-\d{3}-\d{4}$/.test(form.contact) ? '' : 'Use the format 09XX-XXX-XXXX'
+ errorInput.email = isValidEmail(form.email) ? '' : 'Enter a valid e-mail'
+errorInput.contact = isValidContact(form.contact) ? '' : 'Use the format 09XX-XXX-XXXX'
 
-  return !errorInput.familyName && !errorInput.firstName && !errorInput.middleName
+  return !errorInput.lastName && !errorInput.firstName && !errorInput.middleName
     && !errorInput.suffix && !errorInput.email && !errorInput.contact
 }
 
